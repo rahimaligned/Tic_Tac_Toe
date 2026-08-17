@@ -33,7 +33,7 @@
     background-color: #9BDEAC;
     font-weight: 900;
  }
- .reset{
+ #reset{
     padding: 1rem;
     font-size: 1.25rem;
     background-color: #59A96A;
@@ -50,4 +50,14 @@
 
  .hide{
     display: none;
+ }
+
+ #newbtn{
+    padding: 1rem;
+    font-size: 1.25rem;
+    background-color: #59A96A;
+    border-radius: 1rem;
+    color: #474A2C;
+    font-weight: bolder;
+
  }

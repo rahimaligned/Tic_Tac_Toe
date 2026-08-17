@@ -3,7 +3,7 @@ let resetBtn = document.querySelector("#reset")
 let newGameBtn = document.querySelector("#newbtn")
 let msgContainer = document.querySelector(".msg")
 let msg = document.querySelector("#win")
-
+let count = 0;
 let turnO = true;
 
 const winPatterns = [
@@ -19,11 +19,13 @@ const winPatterns = [
 
 const resetGame = () => {
     turnO = true;
+    count = 0;
     enableBoxes();
     msgContainer.classList.add('hide');
 }
 boxes.forEach((box) => {
     box.addEventListener("click", () =>{
+        console.log("box was clicked")
         if(turnO){ 
             box.innerText = "O";
             turnO = false;
@@ -33,8 +35,12 @@ boxes.forEach((box) => {
             turnO = true;
         }
         box.disabled = true;
-        
-        checkWinner();
+        count++;
+        let isWinner = checkWinner();
+        if (count === 9 && ! isWinner){
+            msg.innerText = `Game was a draw`;
+            msgContainer.classList.remove("hide");
+        }
     });
 });
 
@@ -66,6 +72,7 @@ const checkWinner = () => {
         if(pos1 != "" && pos2 != "" && pos3 != ""){
             if ( pos1 === pos2 && pos2 === pos3){
                 showWinner(pos1);
+
             }
         }
     }
