@@ -28,10 +28,12 @@ boxes.forEach((box) => {
         console.log("box was clicked")
         if(turnO){ 
             box.innerText = "O";
+            box.style.color = "red";
             turnO = false;
 
         } else {
             box.innerText = "X";
+            box.style.color = "blue"
             turnO = true;
         }
         box.disabled = true;
@@ -41,6 +43,7 @@ boxes.forEach((box) => {
             msg.innerText = `Game was a draw`;
             msgContainer.classList.remove("hide");
         }
+
     });
 });
 
